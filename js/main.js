@@ -181,67 +181,6 @@ function setupProgressTracker() {
     updateProgress();
 }
 
-function setupBlogDiscovery() {
-    var filterButtons = document.querySelectorAll(".filter-chip");
-    var discoveryCards = document.querySelectorAll(".js-filter-card");
-    var articleCards = document.querySelectorAll(".blog-card[data-topics]");
-    var results = document.querySelector(".filter-results");
-
-    if (!articleCards.length) {
-        return;
-    }
-
-    articleCards.forEach(function (card) {
-        var bodyText = card.innerText || "";
-        var words = bodyText.trim().split(/\s+/).filter(Boolean).length;
-        var readMinutes = Math.max(2, Math.round(words / 220));
-        var meta = card.querySelector(".blog-meta");
-        if (meta && meta.textContent.indexOf("min read") === -1) {
-            meta.textContent = meta.textContent + " · " + readMinutes + " min read";
-        }
-
-    });
-
-    if (!filterButtons.length || !discoveryCards.length) {
-        return;
-    }
-
-    function applyFilter(topic) {
-        var matchCount = 0;
-
-        discoveryCards.forEach(function (card) {
-            var topics = (card.getAttribute("data-topics") || "").split(",");
-            var isMatch = topic === "all" || topics.indexOf(topic) !== -1;
-            card.style.display = isMatch ? "flex" : "none";
-            if (isMatch) {
-                matchCount += 1;
-            }
-        });
-
-        articleCards.forEach(function (card) {
-            var topics = (card.getAttribute("data-topics") || "").split(",");
-            var isMatch = topic === "all" || topics.indexOf(topic) !== -1;
-            card.classList.toggle("is-hidden", !isMatch);
-        });
-
-        if (results) {
-            results.textContent = "Showing " + matchCount + " article" + (matchCount === 1 ? "" : "s") + ".";
-        }
-    }
-
-    filterButtons.forEach(function (button) {
-        button.addEventListener("click", function () {
-            filterButtons.forEach(function (item) {
-                item.classList.remove("is-active");
-            });
-            button.classList.add("is-active");
-            applyFilter(button.getAttribute("data-filter"));
-        });
-    });
-
-    applyFilter("all");
-}
-
 function setupNavigationMenu() {
     var toggle = document.querySelector(".nav-menu-toggle");
     var menu = document.querySelector(".global-icon-nav");
@@ -276,5 +215,150 @@ function setupNavigationMenu() {
 document.addEventListener("DOMContentLoaded", function () {
     setupNavigationMenu();
     setupProgressTracker();
-    setupBlogDiscovery();
 });
+
+const directory = [
+  [
+    "Home",
+    "index.html"
+  ],
+  [
+    "Bitcoin 101",
+    "about.html"
+  ],
+  [
+    "Essays",
+    "blog.html"
+  ],
+  [
+    "Buying guide",
+    "howtobuy.html"
+  ],
+  [
+    "Resources",
+    "moreresources.html"
+  ],
+  [
+    "Calculator",
+    "whatif.html"
+  ],
+  [
+    "Explain Bitcoin to Anyone",
+    "explain-bitcoin-to-anyone.html"
+  ],
+  [
+    "Bitcoin price chart",
+    "index.html#currentBTCPrice"
+  ],
+  [
+    "The Biggest Crypto Security Mistakes to Avoid in the Age of AI",
+    "blog.html#crypto-security-ai-age",
+    "The most common mistakes that lead to avoidable crypto losses\u2014and how to prevent them. ai,strategy"
+  ],
+  [
+    "AI Is Eating Software \u2014 But Does That Mean It Should Eat Bitcoin?",
+    "blog.html#ai-software-bitcoin",
+    "Why Bitcoin\u2019s moat is physical and social, not just code. ai,money"
+  ],
+  [
+    "Why Bitcoin Changes the Housing Market",
+    "blog.html#housing-market",
+    "How weak money turns homes into savings vehicles\u2014and what fixes it. money,strategy"
+  ],
+  [
+    "Why Bitcoin Using Energy Is a Feature, Not a Bug",
+    "blog.html#energy-feature",
+    "A practical defense of proof-of-work and energy-backed security. mining,money"
+  ],
+  [
+    "How Much Should You Invest?",
+    "blog.html#roll-or-die",
+    "A framework for sizing conviction without reckless risk. strategy,money"
+  ],
+  [
+    "Bitcoin is the New Savings Account",
+    "blog.html#savings-account",
+    "Why saving in dollars keeps getting harder over time. beginner,money"
+  ],
+  [
+    "The Store of Value Wars",
+    "blog.html#store-of-value",
+    "A side-by-side comparison of Bitcoin, real estate, stocks, bonds, and gold. strategy,money"
+  ],
+  [
+    "Is now a good time to buy Bitcoin?",
+    "blog.html#good-time",
+    "A quick interactive check for long-term buyers. beginner,tools"
+  ],
+  [
+    "Bitcoin Questions, Answered",
+    "blog.html#bitcoin-qa",
+    "Clear answers to common doubts in one place. beginner"
+  ],
+  [
+    "Bitcoin Explained to a Five-Year-Old",
+    "blog.html#bitcoin-explained",
+    "A memorable story that makes money and Bitcoin easy to explain. beginner"
+  ],
+  [
+    "STRC: The Yield Engine",
+    "blog.html#strc-yield",
+    "How a yield vehicle could bring more conservative capital toward Bitcoin. money,strategy"
+  ],
+  [
+    "What Money Will AI Use?",
+    "blog.html#what-money-will-ai-use",
+    "Why stablecoins and Bitcoin may split spending and saving roles. ai,money"
+  ],
+  [
+    "Why Advanced AI Could Make Bitcoin More Secure, Not Less",
+    "blog.html#advanced-ai-bitcoin-secure",
+    "How stronger AI tooling may harden Bitcoin faster than it helps attackers. ai,strategy"
+  ],
+  [
+    "\"Why Should I Care About Bitcoin?\"",
+    "index.html#whatIsBitcoin"
+  ],
+  [
+    "What Even is Money?",
+    "index.html#what-is-money"
+  ],
+  [
+    "Bitcoin, the Best Money",
+    "index.html#h2Bitcoin"
+  ],
+  [
+    "What About the Bitcoin Price?",
+    "index.html#bitcoin-price-outlook"
+  ],
+  [
+    "Final Thoughts",
+    "index.html#final-thoughts"
+  ]
+];
+const searchDialog = document.querySelector('dialog');
+const query = searchDialog.querySelector('input');
+const hits = searchDialog.querySelector('.hits');
+function searchPages() {
+    hits.replaceChildren();
+    const terms = query.value.toLowerCase().trim().split(/\s+/);
+    directory.forEach(([title, url, description = '']) => {
+        if (!terms.every(term => (title + ' ' + description).toLowerCase().includes(term))) return;
+        const link = document.createElement('a');
+        link.href = url;
+        link.textContent = title;
+        hits.append(link);
+    });
+    if (!hits.children.length) hits.textContent = 'No results. Try “money” or “mining”.';
+}
+document.querySelector('.search').onclick = () => {
+    if (document.body.classList.contains('nav-open')) document.querySelector('.nav-menu-toggle').click();
+    query.value = '';
+    searchPages();
+    searchDialog.showModal();
+};
+query.oninput = searchPages;
+hits.onclick = () => searchDialog.close();
+searchDialog.onclick = event => {
+    if (event.target === searchDialog) searchDialog.close();
+};

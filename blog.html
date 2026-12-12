@@ -4,146 +4,67 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Blog: The Satoshi Chronicles</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/editorial.css">
+    <title>Essays | The Satoshi Chronicles</title>
+    <link rel="icon" href="mark.svg">
+    <link rel="stylesheet" href="css/journal.css">
+<link rel="stylesheet" href="css/essays.css">
 </head>
 <body class="editorial">
     <a class="skip-link" href="#main-content">Skip to content</a>
-    <nav>
-        <div class="nav-brand">
-            <a class="brand-link" href="home.html" aria-label="The Satoshi Chronicles home">
-                <span class="btc-logo" aria-hidden="true">₿</span>
-                <span class="brand-text">
-                    <span>The Satoshi</span>
-                    <span>Chronicles</span>
-                </span>
-            </a>
-        </div>
-        <button class="nav-menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open navigation menu">
-            <span aria-hidden="true"></span>
-            <span aria-hidden="true"></span>
-            <span aria-hidden="true"></span>
-        </button>
-        <ul id="primary-navigation" class="global-icon-nav">
-            <li>
-                <a href="home.html">
-                    <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5"/><path d="M6.5 9.5V20h11V9.5"/></svg></span>
-                    <span class="nav-label">Home</span>
-                </a>
-            </li>
-            <li>
-                <a href="about.html">
-                    <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.25"/><path d="M5.5 20a6.5 6.5 0 0 1 13 0"/></svg></span>
-                    <span class="nav-label">About</span>
-                </a>
-            </li>
-            <li>
-                <a href="blog.html" aria-current="page">
-                    <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="16" rx="1.8"/><path d="M8 9.5h8M8 13h8M8 16.5h5"/></svg></span>
-                    <span class="nav-label">Blog</span>
-                </a>
-            </li>
-            <li>
-                <a href="howtobuy.html">
-                    <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7h2l2.2 9.2h8.6l2-6.2H7.4"/><circle cx="10" cy="19" r="1.3"/><circle cx="17" cy="19" r="1.3"/></svg></span>
-                    <span class="nav-label">Buy</span>
-                </a>
-            </li>
-            <li>
-                <a href="moreresources.html">
-                    <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 6.5h6.8a3 3 0 0 1 3 3v8h-6.8a3 3 0 0 0-3 3z"/><path d="M19.5 6.5h-6.8a3 3 0 0 0-3 3v8h6.8a3 3 0 0 1 3 3z"/></svg></span>
-                    <span class="nav-label">Learn</span>
-                </a>
-            </li>
-            <li>
-                <a href="whatif.html">
-                    <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4.5h4M9 12h6M8 19.5h8"/><circle cx="8" cy="4.5" r="1.5"/><circle cx="16" cy="12" r="1.5"/><circle cx="11" cy="19.5" r="1.5"/></svg></span>
-                    <span class="nav-label">Tools</span>
-                </a>
-            </li>
-        </ul>
-    </nav>
+    <nav aria-label="Main"><div class="bar">
+<a href="index.html" class="brand"><img src="mark.svg" width="36" height="36" alt="">The Satoshi Chronicles</a>
+<div id="primary-navigation" class="global-icon-nav"><a href="index.html">Home</a><a href="about.html">Bitcoin 101</a><a href="blog.html" aria-current="page">Essays</a><a href="howtobuy.html">Buying guide</a><a href="moreresources.html">Resources</a><a href="whatif.html">Calculator</a></div>
+<button class="search" aria-label="Search site"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></button>
+<button class="nav-menu-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-navigation"><span></span><span></span></button></div></nav>
+<dialog aria-label="Search the chronicles"><form method="dialog"><input autofocus type="search" placeholder="Search the site…" aria-label="Search the site"><button aria-label="Close search">×</button></form><div class="hits"></div></dialog>
     <main id="main-content" class="container app-page">
-        <div id="top"></div>
-        <header class="blog-hero page-hero">
-            <p class="eyebrow">The Satoshi Chronicles</p>
-            <h1>Blog</h1>
-            <p class="lead">Browse essays, guides, and quick answers to navigate Bitcoin with clarity.</p>
-        </header>
-
-        <div id="currentBTCPrice">Current Bitcoin Price: <span id="bitcoin-price"></span></div>
-
-        <section class="blog-index" aria-label="Start here">
-            <div class="section-header">
-                <h2>Start here</h2>
-                <p>Three must-read beginner pieces to build confidence fast.</p>
-            </div>
-            <div class="blog-index-grid starter-grid">
-                <a class="blog-index-card" href="#bitcoin-explained">
-                    <span class="blog-index-tag">Beginner</span>
-                    <h3>Bitcoin Explained to a Five-Year-Old</h3>
-                    <p>A plain-English mental model for what Bitcoin is and why it matters.</p>
-                    <p class="blog-index-meta">6 min read</p>
-                </a>
-                <a class="blog-index-card" href="#bitcoin-qa">
-                    <span class="blog-index-tag">Beginner</span>
-                    <h3>Bitcoin Questions, Answered</h3>
-                    <p>Quick, no-jargon answers to the questions almost everyone starts with.</p>
-                    <p class="blog-index-meta">7 min read</p>
-                </a>
-                <a class="blog-index-card" href="explain-bitcoin-to-anyone.html">
-                    <span class="blog-index-tag">Beginner</span>
-                    <h3>Explain Bitcoin to Anyone (in 2–3 Sentences)</h3>
-                    <p>Use-ready scripts for friends, coworkers, and skeptical family members.</p>
-                    <p class="blog-index-meta">4 min read</p>
-                </a>
-            </div>
-        </section>
-
-        <section class="blog-index" aria-label="Discover articles">
-            <div class="section-header">
-                <h2>Discover articles</h2>
-                <p>Filter by topic to quickly find what you want to read next.</p>
-            </div>
-            <div class="blog-filters" role="toolbar" aria-label="Filter blog topics">
-                <button class="filter-chip is-active" data-filter="all" type="button">All</button>
-                <button class="filter-chip" data-filter="beginner" type="button">Beginner</button>
-                <button class="filter-chip" data-filter="money" type="button">Money</button>
-                <button class="filter-chip" data-filter="ai" type="button">AI</button>
-                <button class="filter-chip" data-filter="mining" type="button">Mining</button>
-                <button class="filter-chip" data-filter="strategy" type="button">Strategy</button>
-                <button class="filter-chip" data-filter="tools" type="button">Tools</button>
-            </div>
-            <p class="filter-results" aria-live="polite"></p>
-            <div class="blog-index-grid" id="blog-discovery-grid">
-                <a class="blog-index-card js-filter-card" data-topics="ai,strategy" href="#crypto-security-ai-age"><span class="blog-index-tag">AI + Strategy</span><h3>The Biggest Crypto Security Mistakes to Avoid in the Age of AI</h3><p>The most common mistakes that lead to avoidable crypto losses—and how to prevent them.</p><p class="blog-index-meta">9 min read</p></a>
-                <a class="blog-index-card js-filter-card" data-topics="ai,money" href="#ai-software-bitcoin"><span class="blog-index-tag">AI + Money</span><h3>AI Is Eating Software — But Does That Mean It Should Eat Bitcoin?</h3><p>Why Bitcoin’s moat is physical and social, not just code.</p><p class="blog-index-meta">12 min read</p></a>
-                <a class="blog-index-card js-filter-card" data-topics="money,strategy" href="#housing-market"><span class="blog-index-tag">Money</span><h3>Why Bitcoin Changes the Housing Market</h3><p>How weak money turns homes into savings vehicles—and what fixes it.</p><p class="blog-index-meta">10 min read</p></a>
-                <a class="blog-index-card js-filter-card" data-topics="mining,money" href="#energy-feature"><span class="blog-index-tag">Mining</span><h3>Why Bitcoin Using Energy Is a Feature, Not a Bug</h3><p>A practical defense of proof-of-work and energy-backed security.</p><p class="blog-index-meta">14 min read</p></a>
-                <a class="blog-index-card js-filter-card" data-topics="strategy,money" href="#roll-or-die"><span class="blog-index-tag">Strategy</span><h3>How Much Should You Invest?</h3><p>A framework for sizing conviction without reckless risk.</p><p class="blog-index-meta">6 min read</p></a>
-                <a class="blog-index-card js-filter-card" data-topics="beginner,money" href="#savings-account"><span class="blog-index-tag">Beginner + Money</span><h3>Bitcoin is the New Savings Account</h3><p>Why saving in dollars keeps getting harder over time.</p><p class="blog-index-meta">7 min read</p></a>
-                <a class="blog-index-card js-filter-card" data-topics="strategy,money" href="#store-of-value"><span class="blog-index-tag">Strategy</span><h3>The Store of Value Wars</h3><p>A side-by-side comparison of Bitcoin, real estate, stocks, bonds, and gold.</p><p class="blog-index-meta">8 min read</p></a>
-                <a class="blog-index-card js-filter-card" data-topics="beginner,tools" href="#good-time"><span class="blog-index-tag">Tools</span><h3>Is now a good time to buy Bitcoin?</h3><p>A quick interactive check for long-term buyers.</p><p class="blog-index-meta">3 min read</p></a>
-                <a class="blog-index-card js-filter-card" data-topics="beginner" href="#bitcoin-qa"><span class="blog-index-tag">Beginner</span><h3>Bitcoin Questions, Answered</h3><p>Clear answers to common doubts in one place.</p><p class="blog-index-meta">7 min read</p></a>
-                <a class="blog-index-card js-filter-card" data-topics="beginner" href="#bitcoin-explained"><span class="blog-index-tag">Beginner</span><h3>Bitcoin Explained to a Five-Year-Old</h3><p>A memorable story that makes money and Bitcoin easy to explain.</p><p class="blog-index-meta">6 min read</p></a>
-                <a class="blog-index-card js-filter-card" data-topics="money,strategy" href="#strc-yield"><span class="blog-index-tag">Money</span><h3>STRC: The Yield Engine</h3><p>How a yield vehicle could bring more conservative capital toward Bitcoin.</p><p class="blog-index-meta">9 min read</p></a>
-                <a class="blog-index-card js-filter-card" data-topics="ai,money" href="#what-money-will-ai-use"><span class="blog-index-tag">AI</span><h3>What Money Will AI Use?</h3><p>Why stablecoins and Bitcoin may split spending and saving roles.</p><p class="blog-index-meta">8 min read</p></a>
-                <a class="blog-index-card js-filter-card" data-topics="ai,strategy" href="#advanced-ai-bitcoin-secure"><span class="blog-index-tag">AI + Security</span><h3>Why Advanced AI Could Make Bitcoin More Secure, Not Less</h3><p>How stronger AI tooling may harden Bitcoin faster than it helps attackers.</p><p class="blog-index-meta">10 min read</p></a>
-            </div>
-        </section>
-
-        <section class="blog-card" id="crypto-security-ai-age" data-topics="ai,strategy">
-            <header class="blog-header">
-                <p class="blog-meta">Category: Security · April 9, 2026</p>
-                <h2 class="blog-title">The Biggest Crypto Security Mistakes to Avoid in the Age of AI</h2>
-            </header>
-            <img src="6810E40F-9AF2-47C9-AB35-37EF54159CBF.png" alt="The Biggest Crypto Security Mistakes to Avoid in the Age of AI" class="blog-image">
-
-            <p>Crypto security is getting harder.</p>
+<div id="archive">
+ <section class="spotlight">
+ <div><p class="eyebrow">Latest essay</p>
+ <h1><a href="#advanced-ai-bitcoin-secure">Why Advanced AI Could Make Bitcoin More Secure, Not Less</a></h1>
+ <p class="byline">April 17, 2026 <i>·</i> 4 min read</p>
+ <div class="actions"><a class="button primary" href="#advanced-ai-bitcoin-secure">Read essay <span>→</span></a><button class="save" data-save="advanced-ai-bitcoin-secure" aria-label="Save Why Advanced AI Could Make Bitcoin More Secure, Not Less" aria-pressed="false"><svg viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18l-7-5-7 5z"/></svg><span>Save</span></button></div></div>
+ <a href="#advanced-ai-bitcoin-secure" aria-label="Read the latest essay"><img src="vault.webp" alt=""></a>
+ </section>
+ <section id="library"><div class="shelf"><h2>All essays</h2>
+ <button id="saved" aria-pressed="false"><svg viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18l-7-5-7 5z"/></svg> Saved <span>0</span></button></div>
+ <div class="tools"><div class="topics" role="group" aria-label="Topics"><button aria-pressed="true" data-topic="All">All</button><button aria-pressed="false" data-topic="Basics">Basics</button><button aria-pressed="false" data-topic="Money">Money</button><button aria-pressed="false" data-topic="Investing">Investing</button><button aria-pressed="false" data-topic="AI">AI</button><button aria-pressed="false" data-topic="Security">Security</button><button aria-pressed="false" data-topic="Mining">Mining</button></div>
+ <select aria-label="Sort essays"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="short">Shortest first</option></select></div>
+ <div id="entries"><div class="entry" data-tags="Security AI" data-min="4">
+ <a href="#advanced-ai-bitcoin-secure"><img src="vault.webp" alt=""><div><small>Security <i>·</i> 4 min read</small><h2>Why Advanced AI Could Make Bitcoin More Secure, Not Less</h2><p>How stronger AI tooling may harden Bitcoin faster than it helps attackers.</p></div><time>April 17, 2026</time></a>
+ <button class="save" data-save="advanced-ai-bitcoin-secure" aria-label="Save Why Advanced AI Could Make Bitcoin More Secure, Not Less" aria-pressed="false"><svg viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18l-7-5-7 5z"/></svg></button></div><div class="entry" data-tags="Security AI" data-min="4">
+ <a href="#crypto-security-ai-age"><img src="spot-0.webp" alt=""><div><small>Security <i>·</i> 4 min read</small><h2>The Biggest Crypto Security Mistakes to Avoid in the Age of AI</h2><p>The most common mistakes that lead to avoidable crypto losses—and how to prevent them.</p></div><time>April 9, 2026</time></a>
+ <button class="save" data-save="crypto-security-ai-age" aria-label="Save The Biggest Crypto Security Mistakes to Avoid in the Age of AI" aria-pressed="false"><svg viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18l-7-5-7 5z"/></svg></button></div><div class="entry" data-tags="AI Money" data-min="4">
+ <a href="#ai-software-bitcoin"><img src="spot-1.webp" alt=""><div><small>AI <i>·</i> 4 min read</small><h2>AI Is Eating Software — But Does That Mean It Should Eat Bitcoin?</h2><p>Why Bitcoin’s moat is physical and social, not just code.</p></div><time>March 12, 2026</time></a>
+ <button class="save" data-save="ai-software-bitcoin" aria-label="Save AI Is Eating Software — But Does That Mean It Should Eat Bitcoin?" aria-pressed="false"><svg viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18l-7-5-7 5z"/></svg></button></div><div class="entry" data-tags="Money Investing" data-min="5">
+ <a href="#housing-market"><img src="spot-2.webp" alt=""><div><small>Money <i>·</i> 5 min read</small><h2>Why Bitcoin Changes the Housing Market</h2><p>How weak money turns homes into savings vehicles—and what fixes it.</p></div><time>March 5, 2026</time></a>
+ <button class="save" data-save="housing-market" aria-label="Save Why Bitcoin Changes the Housing Market" aria-pressed="false"><svg viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18l-7-5-7 5z"/></svg></button></div><div class="entry" data-tags="Mining Money" data-min="5">
+ <a href="#energy-feature"><img src="story-1.webp" alt=""><div><small>Mining <i>·</i> 5 min read</small><h2>Why Bitcoin Using Energy Is a Feature, Not a Bug</h2><p>A practical defense of proof-of-work and energy-backed security.</p></div><time>February 26, 2026</time></a>
+ <button class="save" data-save="energy-feature" aria-label="Save Why Bitcoin Using Energy Is a Feature, Not a Bug" aria-pressed="false"><svg viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18l-7-5-7 5z"/></svg></button></div><div class="entry" data-tags="Investing " data-min="2">
+ <a href="#roll-or-die"><img src="spot-3.webp" alt=""><div><small>Investing <i>·</i> 2 min read</small><h2>How Much Should You Invest?</h2><p>A framework for sizing conviction without reckless risk.</p></div><time>February 19, 2026</time></a>
+ <button class="save" data-save="roll-or-die" aria-label="Save How Much Should You Invest?" aria-pressed="false"><svg viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18l-7-5-7 5z"/></svg></button></div><div class="entry" data-tags="Money Basics" data-min="3">
+ <a href="#savings-account"><img src="spot-4.webp" alt=""><div><small>Money <i>·</i> 3 min read</small><h2>Bitcoin is the New Savings Account</h2><p>Why saving in dollars keeps getting harder over time.</p></div><time>February 12, 2026</time></a>
+ <button class="save" data-save="savings-account" aria-label="Save Bitcoin is the New Savings Account" aria-pressed="false"><svg viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18l-7-5-7 5z"/></svg></button></div><div class="entry" data-tags="Investing Money" data-min="2">
+ <a href="#store-of-value"><img src="story-0.webp" alt=""><div><small>Investing <i>·</i> 2 min read</small><h2>The Store of Value Wars</h2><p>A side-by-side comparison of Bitcoin, real estate, stocks, bonds, and gold.</p></div><time>February 5, 2026</time></a>
+ <button class="save" data-save="store-of-value" aria-label="Save The Store of Value Wars" aria-pressed="false"><svg viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18l-7-5-7 5z"/></svg></button></div><div class="entry" data-tags="Investing Basics" data-min="2">
+ <a href="#good-time"><img src="spot-5.webp" alt=""><div><small>Investing <i>·</i> 2 min read</small><h2>Is Now a Good Time to Buy Bitcoin?</h2><p>A quick interactive check for long-term buyers.</p></div><time>January 29, 2026</time></a>
+ <button class="save" data-save="good-time" aria-label="Save Is Now a Good Time to Buy Bitcoin?" aria-pressed="false"><svg viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18l-7-5-7 5z"/></svg></button></div><div class="entry" data-tags="Basics " data-min="2">
+ <a href="#bitcoin-qa"><img src="spot-6.webp" alt=""><div><small>Basics <i>·</i> 2 min read</small><h2>Bitcoin Questions, Answered</h2><p>Clear answers to common doubts in one place.</p></div><time>January 22, 2026</time></a>
+ <button class="save" data-save="bitcoin-qa" aria-label="Save Bitcoin Questions, Answered" aria-pressed="false"><svg viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18l-7-5-7 5z"/></svg></button></div><div class="entry" data-tags="Basics " data-min="2">
+ <a href="#bitcoin-explained"><img src="spot-7.webp" alt=""><div><small>Basics <i>·</i> 2 min read</small><h2>Bitcoin Explained to a Five-Year-Old</h2><p>A memorable story that makes money and Bitcoin easy to explain.</p></div><time>January 15, 2026</time></a>
+ <button class="save" data-save="bitcoin-explained" aria-label="Save Bitcoin Explained to a Five-Year-Old" aria-pressed="false"><svg viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18l-7-5-7 5z"/></svg></button></div><div class="entry" data-tags="Investing Money" data-min="3">
+ <a href="#strc-yield"><img src="spot-8.webp" alt=""><div><small>Investing <i>·</i> 3 min read</small><h2>STRC: The Yield Engine</h2><p>How a yield vehicle could bring more conservative capital toward Bitcoin.</p></div><time>January 8, 2026</time></a>
+ <button class="save" data-save="strc-yield" aria-label="Save STRC: The Yield Engine" aria-pressed="false"><svg viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18l-7-5-7 5z"/></svg></button></div><div class="entry" data-tags="AI Money" data-min="5">
+ <a href="#what-money-will-ai-use"><img src="story-2.webp" alt=""><div><small>AI <i>·</i> 5 min read</small><h2>What Money Will AI Use?</h2><p>Why stablecoins and Bitcoin may split spending and saving roles.</p></div><time>January 1, 2026</time></a>
+ <button class="save" data-save="what-money-will-ai-use" aria-label="Save What Money Will AI Use?" aria-pressed="false"><svg viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18l-7-5-7 5z"/></svg></button></div></div>
+ <div class="empty" hidden><p></p><button>Show all essays</button></div>
+ <div class="extra"><a href="explain-bitcoin-to-anyone.html">Explain Bitcoin to Anyone →</a><a href="index.html#currentBTCPrice">Bitcoin price chart →</a></div>
+ </section></div>
+ <article class="story" id="crypto-security-ai-age" tabindex="-1">
+ <div class="readerbar"><a href="#archive">← All essays</a><button class="save" data-save="crypto-security-ai-age" aria-label="Save The Biggest Crypto Security Mistakes to Avoid in the Age of AI" aria-pressed="false"><svg viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18l-7-5-7 5z"/></svg><span>Save</span></button></div>
+ <header><p class="eyebrow">Security</p><h1>The Biggest Crypto Security Mistakes to Avoid in the Age of AI</h1>
+ <div class="byline">April 9, 2026 <i>·</i> 4 min read</div><img src="spot-0.webp" alt=""></header>
+ <div class="prose"><p>Crypto security is getting harder.</p>
 
             <p>Not because Bitcoin is broken.<br>
             Not because the blockchain suddenly stopped being secure.<br>
@@ -356,18 +277,13 @@
 
             <p>The people who stay safest will not be the ones who know the most technical jargon.</p>
 
-            <p>They will be the ones who build simple habits, follow them consistently, and avoid giving attackers an easy opening.</p>
-            <a class="blog-back" href="#top">Back to top</a>
-        </section>
-
-        <section class="blog-card" id="ai-software-bitcoin" data-topics="ai,money">
-            <header class="blog-header">
-                <p class="blog-meta">Category: Macro &amp; markets · March 12, 2026</p>
-                <h2 class="blog-title">AI Is Eating Software — But Does That Mean It Should Eat Bitcoin?</h2>
-            </header>
-            <img src="38CA47CD-A8E7-4BAC-A406-301D619CED8A.png" alt="AI Is Eating Software — But Does That Mean It Should Eat Bitcoin?" class="blog-image">
-
-            <p>Over the past few years, Bitcoin has traded with an unusually strong correlation to software and technology stocks. At times, the relationship has approached 0.8+, effectively turning Bitcoin into a high-beta proxy for innovation risk in the eyes of the market.</p>
+            <p>They will be the ones who build simple habits, follow them consistently, and avoid giving attackers an easy opening.</p></div>
+ <a class="next" href="#bitcoin-qa"><small>Read next →</small><h2>Bitcoin Questions, Answered</h2></a>
+ <a class="return" href="#archive">← All essays</a></article><article class="story" id="ai-software-bitcoin" tabindex="-1">
+ <div class="readerbar"><a href="#archive">← All essays</a><button class="save" data-save="ai-software-bitcoin" aria-label="Save AI Is Eating Software — But Does That Mean It Should Eat Bitcoin?" aria-pressed="false"><svg viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18l-7-5-7 5z"/></svg><span>Save</span></button></div>
+ <header><p class="eyebrow">AI</p><h1>AI Is Eating Software — But Does That Mean It Should Eat Bitcoin?</h1>
+ <div class="byline">March 12, 2026 <i>·</i> 4 min read</div><img src="spot-1.webp" alt=""></header>
+ <div class="prose"><p>Over the past few years, Bitcoin has traded with an unusually strong correlation to software and technology stocks. At times, the relationship has approached 0.8+, effectively turning Bitcoin into a high-beta proxy for innovation risk in the eyes of the market.</p>
 
             <p>At the same time, artificial intelligence has begun to radically disrupt the software industry itself. AI can now write code, refactor legacy systems, perform cybersecurity analysis, and automate tasks that once required large teams of engineers. As a result, investors are increasingly questioning whether software businesses truly have durable moats.</p>
 
@@ -535,16 +451,13 @@
 
             <p>Bitcoin isn’t competing on intelligence.<br>It’s competing on reality.</p>
 
-            <p>And in a world where everything digital becomes cheap, that distinction matters more than ever</p>
-        </section>
-
-        <section class="blog-card" id="housing-market" data-topics="money,strategy">
-            <header class="blog-header">
-                <p class="blog-meta">Category: Macro &amp; housing · March 5, 2026</p>
-                <h2 class="blog-title">Why Bitcoin Changes the Housing Market</h2>
-            </header>
-            <img src="948EBB53-9CF0-482E-9096-A8B562AD779D.png" alt="Why Bitcoin Changes the Housing Market" class="blog-image">
-            <aside>How strong money makes homes cheaper, not more expensive</aside>
+            <p>And in a world where everything digital becomes cheap, that distinction matters more than ever</p></div>
+ <a class="next" href="#what-money-will-ai-use"><small>Read next →</small><h2>What Money Will AI Use?</h2></a>
+ <a class="return" href="#archive">← All essays</a></article><article class="story" id="housing-market" tabindex="-1">
+ <div class="readerbar"><a href="#archive">← All essays</a><button class="save" data-save="housing-market" aria-label="Save Why Bitcoin Changes the Housing Market" aria-pressed="false"><svg viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18l-7-5-7 5z"/></svg><span>Save</span></button></div>
+ <header><p class="eyebrow">Money</p><h1>Why Bitcoin Changes the Housing Market</h1>
+ <div class="byline">March 5, 2026 <i>·</i> 5 min read</div><img src="spot-2.webp" alt=""></header>
+ <div class="prose"><aside>How strong money makes homes cheaper, not more expensive</aside>
 
             <p>Most people are taught that buying a house is one of the best investments you can make.</p>
             <p>“Real estate always goes up.”<br>“Land is scarce.”<br>“Housing is the safest place to store wealth.”</p>
@@ -783,17 +696,13 @@
 
             <p>Bitcoin doesn’t destroy housing.</p>
 
-            <p>It frees housing from having to be money.</p>
-            <a class="blog-back" href="#top">Back to top</a>
-        </section>
-
-        <section class="blog-card" id="energy-feature" data-topics="mining,money">
-            <header class="blog-header">
-                <p class="blog-meta">Category: Mining &amp; energy · February 26, 2026</p>
-                <h2 class="blog-title">Why Bitcoin Using Energy Is a Feature, Not a Bug</h2>
-            </header>
-            <img src="0017AF0E-4C2C-4648-BA85-D2B817981630.png" alt="Why Bitcoin Using Energy Is a Feature, Not a Bug" class="blog-image">
-            <aside>A deep research case for proof-of-work, energy, and monetary rights</aside>
+            <p>It frees housing from having to be money.</p></div>
+ <a class="next" href="#store-of-value"><small>Read next →</small><h2>The Store of Value Wars</h2></a>
+ <a class="return" href="#archive">← All essays</a></article><article class="story" id="energy-feature" tabindex="-1">
+ <div class="readerbar"><a href="#archive">← All essays</a><button class="save" data-save="energy-feature" aria-label="Save Why Bitcoin Using Energy Is a Feature, Not a Bug" aria-pressed="false"><svg viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18l-7-5-7 5z"/></svg><span>Save</span></button></div>
+ <header><p class="eyebrow">Mining</p><h1>Why Bitcoin Using Energy Is a Feature, Not a Bug</h1>
+ <div class="byline">February 26, 2026 <i>·</i> 5 min read</div><img src="story-1.webp" alt=""></header>
+ <div class="prose"><aside>A deep research case for proof-of-work, energy, and monetary rights</aside>
 
             <p>⸻</p>
 
@@ -1087,18 +996,13 @@
 
             <p>The real question is whether securing human monetary freedom is worth it.</p>
 
-            <p>For millions of people already using Bitcoin to escape inflation and censorship, the answer is clear.</p>
-            <a class="blog-back" href="#top">Back to top</a>
-        </section>
-
-        <section class="blog-card" id="roll-or-die" data-topics="strategy,money">
-            <header class="blog-header">
-                <p class="blog-meta">Category: Investing mindset · February 19, 2026</p>
-                <h2 class="blog-title">Roll or Die You Bet I'm a Rider - A Guide To How I Think About How Much To Invest</h2>
-            </header>
-            <img src="4D4E551E-DE29-42E0-A61F-2E0CA5A72851.png" alt="Roll or Die You Bet I'm a Rider - A Guide To How I Think About How Much To Invest" class="blog-image">
-
-            <p>Imagine You're flipping a coin; heads or tails. Each has a 50% outcome. If you bet $1, you can win double your money, $2. If you lose, you lose your dollar. If the odds are 50% and your winnings are double, this is ultimately a pointless game to be played. Over enough time, you'll just break even.</p>
+            <p>For millions of people already using Bitcoin to escape inflation and censorship, the answer is clear.</p></div>
+ <a class="next" href="#advanced-ai-bitcoin-secure"><small>Read next →</small><h2>Why Advanced AI Could Make Bitcoin More Secure, Not Less</h2></a>
+ <a class="return" href="#archive">← All essays</a></article><article class="story" id="roll-or-die" tabindex="-1">
+ <div class="readerbar"><a href="#archive">← All essays</a><button class="save" data-save="roll-or-die" aria-label="Save How Much Should You Invest?" aria-pressed="false"><svg viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18l-7-5-7 5z"/></svg><span>Save</span></button></div>
+ <header><p class="eyebrow">Investing</p><h1>Roll or Die You Bet I'm a Rider - A Guide To How I Think About How Much To Invest</h1>
+ <div class="byline">February 19, 2026 <i>·</i> 2 min read</div><img src="spot-3.webp" alt=""></header>
+ <div class="prose"><p>Imagine You're flipping a coin; heads or tails. Each has a 50% outcome. If you bet $1, you can win double your money, $2. If you lose, you lose your dollar. If the odds are 50% and your winnings are double, this is ultimately a pointless game to be played. Over enough time, you'll just break even.</p>
 
             <p>What if we flipped a coin, but now instead you win 10x your money if heads, and still lose whatever you gambled with? The odds are still 50%, however, your return on one side is much greater. Let's play it out for 10 flips, what would happen with $1 each flip:</p>
 
@@ -1127,17 +1031,14 @@
 
             <p>It also isn't decided instantly, it's a game whose odds change slightly every day so you can always reevaluate at any time.</p>
 
-            <p>But, if you are a serious investor, throwing $100 at this isn't correct. Investing all your life's savings, mortgage and bill money when you have a family and you can't handle the day to day volatility isn't right either. But, there is a right number for you, where you can play this game in a way that will change your life and not damage it either.</p>
-            <a class="blog-back" href="#top">Back to top</a>
-        </section>
-
-        <section class="blog-card" id="savings-account" data-topics="beginner,money">
-            <header class="blog-header">
-                <p class="blog-meta">Category: Savings · February 12, 2026</p>
-                <h2 class="blog-title">Bitcoin is the New Savings Account</h2>
-            </header>
-            <aside>Saving in Dollars is Dead</aside>
-            <img src="BTCBurningCash.png" alt="Burning cash" class="blog-image">
+            <p>But, if you are a serious investor, throwing $100 at this isn't correct. Investing all your life's savings, mortgage and bill money when you have a family and you can't handle the day to day volatility isn't right either. But, there is a right number for you, where you can play this game in a way that will change your life and not damage it either.</p></div>
+ <a class="next" href="#good-time"><small>Read next →</small><h2>Is Now a Good Time to Buy Bitcoin?</h2></a>
+ <a class="return" href="#archive">← All essays</a></article><article class="story" id="savings-account" tabindex="-1">
+ <div class="readerbar"><a href="#archive">← All essays</a><button class="save" data-save="savings-account" aria-label="Save Bitcoin is the New Savings Account" aria-pressed="false"><svg viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18l-7-5-7 5z"/></svg><span>Save</span></button></div>
+ <header><p class="eyebrow">Money</p><h1>Bitcoin is the New Savings Account</h1>
+ <div class="byline">February 12, 2026 <i>·</i> 3 min read</div><img src="spot-4.webp" alt=""></header>
+ <div class="prose"><aside>Saving in Dollars is Dead</aside>
+            <img loading="lazy" src="BTCBurningCash.png" alt="Burning cash" class="blog-image">
 
             <p>Often, you will hear people are told they need to invest their money in order for it to grow. Why is that? It's because saving in dollars or any other government currency is DESIGNED to lose value over time.</p>
             <p>The way it loses value is very insidious. The total amount of dollars you have remain the same, but how much everything around you costs seems to be going up. So if you had $10,000 dollars in 2020 that you could put towards a home and now homes are up 50%, that 10,000 is now only buying you $5,000 worth of that same home.</p>
@@ -1146,20 +1047,17 @@
             <p>Imagine you make 45,000 per year, yet you spend $60,000 per year. And you keep borrowing more money to cover the difference. Eventually, you reach a point where your debt is so high that you can't keep up with the payments. This is exactly what is happening to the U.S. government.</p>
             <p>So, do you want to be on the hook and pay the consequences for someone whose financial decisions have led to this situation? Because you no longer have to! Enter Bitcoin.</p>
             <p>Bitcoin has no debt. It's structurally designed to just exist without the need for borrowing or creating money out of thin air. There literally is no ability to create more Bitcoin. In comparison, the M2 Global Money Supply (just a fancy way of saying all how much more money is being created out of thin air in totality around the world) continues to increase for ever and ever at accelerating rates. That just means they keep making their currency worth less and less in that insidious way I mentioned earlier.</p>
-            <img src="M2Bitcoin.png" alt="M2 money supply compared to Bitcoin" class="blog-image">
+            <img loading="lazy" src="M2Bitcoin.png" alt="M2 money supply compared to Bitcoin" class="blog-image">
             <aside>The yellow line you can think of as the creation of all the brand new money in the world. The other line is the Bitcoin price, which rises as new money is being created.</aside>
             <p>Imagine Bitcoin is in equal footing on all the different properties that make it money as the dollar in every other aspect. Why on earth would you choose to save your wealth in the dollar that inflates forever versus the one that cannot inflate no matter what? This is why the Bitcoin price keeps going up!</p>
             <p>This is becoming obvious now. Just a few years ago, people felt like Bitcoin was just a strange digital curiosity. Now, it's clear that it's a legitimate alternative to traditional currencies.</p>
-            <p>My call to action: Start thinking about your savings differently. Go learn about Bitcoin on your own and if you find out what I am saying is true, decide to hold some of your savings in Bitcoin instead of all in dollars. As times goes by and your confidence and understanding grows, so does the percentage of money you hold in Bitcoin relative to dollars.</p>
-            <a class="blog-back" href="#top">Back to top</a>
-        </section>
-
-        <section class="blog-card" id="store-of-value" data-topics="strategy,money">
-            <header class="blog-header">
-                <p class="blog-meta">Category: Strategy · February 5, 2026</p>
-                <h2 class="blog-title">The Store of Value Wars: One Asset to Rule Them All</h2>
-            </header>
-            <aside>How Bitcoin stacks up against every other place to park your wealth</aside>
+            <p>My call to action: Start thinking about your savings differently. Go learn about Bitcoin on your own and if you find out what I am saying is true, decide to hold some of your savings in Bitcoin instead of all in dollars. As times goes by and your confidence and understanding grows, so does the percentage of money you hold in Bitcoin relative to dollars.</p></div>
+ <a class="next" href="#housing-market"><small>Read next →</small><h2>Why Bitcoin Changes the Housing Market</h2></a>
+ <a class="return" href="#archive">← All essays</a></article><article class="story" id="store-of-value" tabindex="-1">
+ <div class="readerbar"><a href="#archive">← All essays</a><button class="save" data-save="store-of-value" aria-label="Save The Store of Value Wars" aria-pressed="false"><svg viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18l-7-5-7 5z"/></svg><span>Save</span></button></div>
+ <header><p class="eyebrow">Investing</p><h1>The Store of Value Wars: One Asset to Rule Them All</h1>
+ <div class="byline">February 5, 2026 <i>·</i> 2 min read</div><img src="story-0.webp" alt=""></header>
+ <div class="prose"><aside>How Bitcoin stacks up against every other place to park your wealth</aside>
 
             <p>Money really only has two jobs: move value through space and keep value through time. We all grasp the first job because sending money is part of daily life. The second job—preserving purchasing power—is where the hidden damage happens. You can still hold the same stack of dollars, yet every item you want costs more because the supply of dollars keeps expanding.</p>
 
@@ -1179,16 +1077,13 @@
 
             <p>Across the world, assets compete to be the preferred vault for wealth: real estate and bonds sit in the hundreds of trillions, equities hover around a hundred trillion, and gold commands tens of trillions. Bitcoin, the contender purpose-built as digital property with a hard cap, is still under two trillion.</p>
 
-            <p>Markets are Darwinian. Over time, the assets with the strongest store-of-value traits rise to the top. If Bitcoin truly is the superior option, the flow of wealth toward it is only beginning. Those who recognize and act on that reality early are best positioned to benefit.</p>
-            <a class="blog-back" href="#top">Back to top</a>
-        </section>
-
-        <section class="blog-card good-time" id="good-time" data-topics="beginner,tools">
-            <header class="blog-header">
-                <p class="blog-meta">Category: Quick check · January 29, 2026</p>
-                <h2 class="blog-title">Is now a good time to buy Bitcoin?</h2>
-            </header>
-            <img src="Infinity21Million.png" alt="Infinity vs 21 million" class="blog-image good-time-image" style="width:300px;">
+            <p>Markets are Darwinian. Over time, the assets with the strongest store-of-value traits rise to the top. If Bitcoin truly is the superior option, the flow of wealth toward it is only beginning. Those who recognize and act on that reality early are best positioned to benefit.</p></div>
+ <a class="next" href="#roll-or-die"><small>Read next →</small><h2>How Much Should You Invest?</h2></a>
+ <a class="return" href="#archive">← All essays</a></article><article class="story" id="good-time" tabindex="-1">
+ <div class="readerbar"><a href="#archive">← All essays</a><button class="save" data-save="good-time" aria-label="Save Is Now a Good Time to Buy Bitcoin?" aria-pressed="false"><svg viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18l-7-5-7 5z"/></svg><span>Save</span></button></div>
+ <header><p class="eyebrow">Investing</p><h1>Is now a good time to buy Bitcoin?</h1>
+ <div class="byline">January 29, 2026 <i>·</i> 2 min read</div><img src="spot-5.webp" alt=""></header>
+ <div class="prose"><img loading="lazy" src="Infinity21Million.png" alt="Infinity vs 21 million" class="blog-image good-time-image" style="width:300px;">
             <aside>When it comes to price, infinite dollars are no match to 21 million Bitcoin</aside>
             <div>
                 <label for="gov-print">Is the government still creating dollars out of thin air?</label>
@@ -1206,16 +1101,13 @@
             </div>
             <button id="check-time-btn">Check if good time</button>
             <p id="time-result"></p>
-            <p>On longer time frames, buying Bitcoin will likely always beat the dollar. Short term, anything is possible, but the correct approach to be successful in Bitcoin is to have a lot of patience and to invest money you have saved up, not bill money.</p>
-            <a class="blog-back" href="#top">Back to top</a>
-        </section>
-
-        <section class="blog-card qa-card" id="bitcoin-qa" data-topics="beginner">
-            <header class="blog-header">
-                <p class="blog-meta">Category: Q&amp;A · January 22, 2026</p>
-                <h2 class="blog-title">The OFFICIAL “Is this is a dumb question” Q&amp;A for Bitcoin</h2>
-            </header>
-            <p>This is your safe place to ask the “obvious” Bitcoin questions. Every answer below is written to be direct, plain English, and free of jargon so you can build confidence in your understanding step by step.</p>
+            <p>On longer time frames, buying Bitcoin will likely always beat the dollar. Short term, anything is possible, but the correct approach to be successful in Bitcoin is to have a lot of patience and to invest money you have saved up, not bill money.</p></div>
+ <a class="next" href="#savings-account"><small>Read next →</small><h2>Bitcoin is the New Savings Account</h2></a>
+ <a class="return" href="#archive">← All essays</a></article><article class="story" id="bitcoin-qa" tabindex="-1">
+ <div class="readerbar"><a href="#archive">← All essays</a><button class="save" data-save="bitcoin-qa" aria-label="Save Bitcoin Questions, Answered" aria-pressed="false"><svg viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18l-7-5-7 5z"/></svg><span>Save</span></button></div>
+ <header><p class="eyebrow">Basics</p><h1>The OFFICIAL “Is this is a dumb question” Q&amp;A for Bitcoin</h1>
+ <div class="byline">January 22, 2026 <i>·</i> 2 min read</div><img src="spot-6.webp" alt=""></header>
+ <div class="prose"><p>This is your safe place to ask the “obvious” Bitcoin questions. Every answer below is written to be direct, plain English, and free of jargon so you can build confidence in your understanding step by step.</p>
 
             <div class="qa-list">
                 <div class="qa-item">
@@ -1269,17 +1161,13 @@
                 </div>
             </div>
 
-            <p class="qa-closing">Keep asking questions, keep learning, and move at the pace that lets you sleep well at night.</p>
-            <a class="blog-back" href="#top">Back to top</a>
-        </section>
-
-        <section class="blog-card" id="bitcoin-explained" data-topics="beginner">
-            <header class="blog-header">
-                <p class="blog-meta">Category: Explainer · January 15, 2026</p>
-                <h2 class="blog-title">Bitcoin Explained to a Five-Year-Old</h2>
-            </header>
-
-            <p>Imagine there’s a big notebook 📓 that everyone in the world can see.</p>
+            <p class="qa-closing">Keep asking questions, keep learning, and move at the pace that lets you sleep well at night.</p></div>
+ <a class="next" href="#crypto-security-ai-age"><small>Read next →</small><h2>The Biggest Crypto Security Mistakes to Avoid in the Age of AI</h2></a>
+ <a class="return" href="#archive">← All essays</a></article><article class="story" id="bitcoin-explained" tabindex="-1">
+ <div class="readerbar"><a href="#archive">← All essays</a><button class="save" data-save="bitcoin-explained" aria-label="Save Bitcoin Explained to a Five-Year-Old" aria-pressed="false"><svg viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18l-7-5-7 5z"/></svg><span>Save</span></button></div>
+ <header><p class="eyebrow">Basics</p><h1>Bitcoin Explained to a Five-Year-Old</h1>
+ <div class="byline">January 15, 2026 <i>·</i> 2 min read</div><img src="spot-7.webp" alt=""></header>
+ <div class="prose"><p>Imagine there’s a big notebook 📓 that everyone in the world can see.</p>
 
             <p>Every time someone gives someone else a dollar, a line gets written in the notebook saying:</p>
 
@@ -1395,18 +1283,13 @@
 
             <p>Or, in five-year-old terms:</p>
 
-            <p>Bitcoin is fair money that no one can cheat.</p>
-            <a class="blog-back" href="#top">Back to top</a>
-        </section>
-
-        <section class="blog-card" id="strc-yield" data-topics="money,strategy">
-            <header class="blog-header">
-                <p class="blog-meta">Category: Markets · January 8, 2026</p>
-                <h2 class="blog-title">STRC: The Yield Engine That Could Help Send Bitcoin Much Higher</h2>
-            </header>
-            <img src="A6E25A3D-C39D-42DC-BB49-218EDE47790C.png" alt="STRC: The Yield Engine That Could Help Send Bitcoin Much Higher" class="blog-image">
-
-            <p>There are moments in investing where a new financial structure doesn’t just offer a better return — it changes the game.</p>
+            <p>Bitcoin is fair money that no one can cheat.</p></div>
+ <a class="next" href="#bitcoin-qa"><small>Read next →</small><h2>Bitcoin Questions, Answered</h2></a>
+ <a class="return" href="#archive">← All essays</a></article><article class="story" id="strc-yield" tabindex="-1">
+ <div class="readerbar"><a href="#archive">← All essays</a><button class="save" data-save="strc-yield" aria-label="Save STRC: The Yield Engine" aria-pressed="false"><svg viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18l-7-5-7 5z"/></svg><span>Save</span></button></div>
+ <header><p class="eyebrow">Investing</p><h1>STRC: The Yield Engine That Could Help Send Bitcoin Much Higher</h1>
+ <div class="byline">January 8, 2026 <i>·</i> 3 min read</div><img src="spot-8.webp" alt=""></header>
+ <div class="prose"><p>There are moments in investing where a new financial structure doesn’t just offer a better return — it changes the game.</p>
             <p>STRC (Stretch), a preferred stock issued by Strategy (formerly MicroStrategy), is one of those moments.</p>
 
             <p>STRC isn’t just another Bitcoin-adjacent product. It’s a high-yield, low-volatility bridge between conservative capital and Bitcoin — and it may end up being one of the most powerful contributors to Bitcoin’s long-term price appreciation.</p>
@@ -1543,19 +1426,13 @@
             <p>Bitcoin doesn’t need everyone to buy it directly.</p>
             <p>It just needs systems that work.</p>
 
-            <p>STRC is one of those systems.</p>
-            <a class="blog-back" href="#top">Back to top</a>
-        </section>
-
-        <section class="blog-card" id="what-money-will-ai-use" data-topics="ai,money">
-            <header class="blog-header">
-                <p class="blog-meta">Category: AI &amp; money · January 1, 2026</p>
-                <h2 class="blog-title">What Money Will AI Use?</h2>
-                <p>Stablecoins for Spending, Bitcoin for Saving</p>
-            </header>
-            <img src="677EE036-9EEC-4C13-AC77-81204C3A3FCB.png" alt="What Money Will AI Use?" class="blog-image">
-
-            <p>The next wave of the internet will not just be humans transacting with each other.</p>
+            <p>STRC is one of those systems.</p></div>
+ <a class="next" href="#store-of-value"><small>Read next →</small><h2>The Store of Value Wars</h2></a>
+ <a class="return" href="#archive">← All essays</a></article><article class="story" id="what-money-will-ai-use" tabindex="-1">
+ <div class="readerbar"><a href="#archive">← All essays</a><button class="save" data-save="what-money-will-ai-use" aria-label="Save What Money Will AI Use?" aria-pressed="false"><svg viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18l-7-5-7 5z"/></svg><span>Save</span></button></div>
+ <header><p class="eyebrow">AI</p><h1>What Money Will AI Use?</h1>
+ <div class="byline">January 1, 2026 <i>·</i> 5 min read</div><img src="story-2.webp" alt=""></header>
+ <div class="prose"><p>The next wave of the internet will not just be humans transacting with each other.</p>
 
             <p>It will be machines transacting with machines.</p>
 
@@ -1909,18 +1786,13 @@
 
             <p>Stablecoins may power the spending layer of machine commerce.</p>
 
-            <p>While Bitcoin may emerge as the ultimate store of value for the digital age.</p>
-            <a class="blog-back" href="#top">Back to top</a>
-        </section>
-
-        <section class="blog-card" id="advanced-ai-bitcoin-secure" data-topics="ai,strategy">
-            <header class="blog-header">
-                <p class="blog-meta">Category: AI + Security · April 17, 2026</p>
-                <h2 class="blog-title">Why Advanced AI Could Make Bitcoin More Secure, Not Less</h2>
-            </header>
-            <img src="9858342E-7ABC-4468-88B6-E3B6FA8EF62F.png" alt="Why Advanced AI Could Make Bitcoin More Secure, Not Less" class="blog-image">
-
-            <p>A lot of people assume more powerful AI models are a threat to Bitcoin.</p>
+            <p>While Bitcoin may emerge as the ultimate store of value for the digital age.</p></div>
+ <a class="next" href="#advanced-ai-bitcoin-secure"><small>Read next →</small><h2>Why Advanced AI Could Make Bitcoin More Secure, Not Less</h2></a>
+ <a class="return" href="#archive">← All essays</a></article><article class="story" id="advanced-ai-bitcoin-secure" tabindex="-1">
+ <div class="readerbar"><a href="#archive">← All essays</a><button class="save" data-save="advanced-ai-bitcoin-secure" aria-label="Save Why Advanced AI Could Make Bitcoin More Secure, Not Less" aria-pressed="false"><svg viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18l-7-5-7 5z"/></svg><span>Save</span></button></div>
+ <header><p class="eyebrow">Security</p><h1>Why Advanced AI Could Make Bitcoin More Secure, Not Less</h1>
+ <div class="byline">April 17, 2026 <i>·</i> 4 min read</div><img src="vault.webp" alt=""></header>
+ <div class="prose"><p>A lot of people assume more powerful AI models are a threat to Bitcoin.</p>
 
             <p>The thinking is simple: if AI gets better at finding bugs, then it should also get better at helping attackers exploit them.</p>
 
@@ -2074,15 +1946,12 @@
 
             <p>And Bitcoin, in my opinion, is one of the strongest systems there is.</p>
 
-            <p>That is why advanced AI could end up making Bitcoin more secure, not less.</p>
-            <a class="blog-back" href="#top">Back to top</a>
-        </section>
+            <p>That is why advanced AI could end up making Bitcoin more secure, not less.</p></div>
+ <a class="next" href="#crypto-security-ai-age"><small>Read next →</small><h2>The Biggest Crypto Security Mistakes to Avoid in the Age of AI</h2></a>
+ <a class="return" href="#archive">← All essays</a></article></main><footer><a href="index.html">The Satoshi Chronicles</a> · Educational content only. Nothing here constitutes financial advice. <a href="#archive">Back to top ↑</a></footer>
 
-    </main>
-    <footer>
-        <p>This site is for educational purposes only and does not constitute financial advice.</p>
-    </footer>
     <script src="js/main.js"></script>
     <script src="js/goodtime.js"></script>
+<script src="js/essays.js"></script>
 </body>
 </html>
